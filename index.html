@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Happy Birthday Lovely — A cinematic love story">
+  <title>Happy Birthday, Lovely ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Canvas Background -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Intro -->
+  <div id="intro" class="intro-screen">
+    <div class="intro-content">
+      <p class="intro-line" id="intro-line-1"></p>
+      <p class="intro-line intro-line-accent" id="intro-line-2"></p>
+      <p class="intro-line intro-line-title" id="intro-line-3"></p>
+      <p class="intro-line intro-line-name" id="intro-line-4"></p>
+    </div>
+    <button type="button" id="skip-intro" class="skip-btn">Skip Intro</button>
+  </div>
+
+  <!-- Main Site -->
+  <main id="main-site" class="main-site hidden">
+
+    <!-- Hero -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">For My Forever</span>
+          <h1 class="hero-title gradient-text">Happy Birthday,<br>Lovely</h1>
+          <p class="hero-subtitle">Every moment with you feels like a scene from the most beautiful film ever written.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-scroll="story">Our Story</button>
+            <button type="button" class="btn btn-ghost" data-scroll="journey">Our Journey</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame" id="hero-photo-frame">
+            <img id="hero-photo" src="" alt="Lovely and Jaskeerat" class="hero-photo">
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="story-split">
+          <div class="story-image-wrap reveal-left">
+            <img id="story-photo" src="" alt="Our love story" loading="lazy">
+            <div class="story-image-glow" aria-hidden="true"></div>
+          </div>
+          <div class="story-text reveal-right">
+            <span class="section-eyebrow">Chapter One</span>
+            <h2 class="section-title">Our Story</h2>
+            <p>From the very first hello, I knew my heart had found its home. You walked into my life like sunlight breaking through clouds — warm, radiant, and impossible to forget.</p>
+            <p>Every laugh we share, every quiet moment together, every adventure we've taken — they all weave into the love story I never knew I was waiting for.</p>
+            <p>Today, on your birthday, I celebrate not just the day you were born, but every beautiful day since you chose me.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Journey Timeline -->
+    <section id="journey" class="section journey-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Timeline</span>
+          <h2 class="section-title">Our Journey</h2>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-line"></div>
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Precious Moments</span>
+          <h2 class="section-title">Memories</h2>
+        </div>
+        <div class="memories-grid" id="memories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Story Gallery -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Every Frame</span>
+          <h2 class="section-title">Story Gallery</h2>
+        </div>
+        <div class="story-gallery" id="story-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Polaroid Wall -->
+    <section id="polaroids" class="section polaroid-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Captured Forever</span>
+          <h2 class="section-title">Polaroid Wall</h2>
+        </div>
+        <div class="polaroid-wall" id="polaroid-wall"></div>
+      </div>
+    </section>
+
+    <!-- Love Letters -->
+    <section id="letters" class="section letters-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">From My Heart</span>
+          <h2 class="section-title">Secret Love Letters</h2>
+        </div>
+        <div class="letters-grid" id="letters-grid"></div>
+      </div>
+    </section>
+
+    <!-- Gift -->
+    <section id="gift-section" class="section gift-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">A Special Surprise</span>
+          <h2 class="section-title">Your Gift</h2>
+        </div>
+        <div class="gift-stage" id="gift-stage">
+          <div class="gift-box" id="gift-box" role="button" tabindex="0" aria-label="Open your gift">
+            <div class="gift-shadow" aria-hidden="true"></div>
+            <div class="gift-lid" id="gift-lid">
+              <div class="gift-bow" aria-hidden="true">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+              <div class="gift-ribbon-v" aria-hidden="true"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-h" aria-hidden="true"></div>
+            </div>
+            <div class="gift-hearts" id="gift-hearts" aria-hidden="true"></div>
+          </div>
+          <div class="gift-reveal hidden" id="gift-reveal">
+            <img id="gift-photo" src="" alt="A special memory" loading="lazy">
+            <p class="gift-message" id="gift-message"></p>
+          </div>
+        </div>
+        <p class="gift-hint" id="gift-hint">Tap the gift to open</p>
+      </div>
+    </section>
+
+    <!-- Final Surprise -->
+    <section id="finale" class="section finale-section">
+      <canvas id="finale-canvas" aria-hidden="true"></canvas>
+      <div class="finale-content">
+        <img id="finale-photo" src="" alt="Forever together" class="finale-photo hidden">
+        <p class="finale-message" id="finale-message"></p>
+        <div class="finale-actions hidden" id="finale-actions">
+          <button type="button" class="btn btn-primary" id="celebrate-btn">Celebrate Forever</button>
+          <button type="button" class="btn btn-ghost" id="replay-btn">Replay Journey</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-title">Happy Birthday Lovely ❤️</p>
+      <p class="footer-sign">Forever Yours,<br>Jaskeerat ❤️</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <img id="lightbox-img" src="" alt="">
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+    <span class="lightbox-counter" id="lightbox-counter"></span>
+  </div>
+
+  <!-- Letter Modal -->
+  <div id="letter-modal" class="letter-modal hidden" role="dialog" aria-modal="true" aria-label="Love letter">
+    <div class="letter-modal-backdrop" id="letter-backdrop"></div>
+    <div class="letter-modal-inner">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter" id="envelope-letter">
+          <div class="letter-paper" id="letter-paper">
+            <button type="button" class="letter-close" id="letter-close" aria-label="Close letter">&times;</button>
+            <p class="letter-greeting" id="letter-greeting"></p>
+            <div class="letter-body" id="letter-body"></div>
+            <p class="letter-sign" id="letter-sign"></p>
+          </div>
+        </div>
+        <div class="envelope-flap" id="envelope-flap">
+          <div class="wax-seal" aria-hidden="true">❤</div>
+        </div>
+        <div class="envelope-front"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Toggle -->
+  <button type="button" id="music-btn" class="music-btn hidden" aria-label="Toggle music">
+    <svg class="music-icon music-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    <svg class="music-icon music-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.27 3L3 4.27l9.01 9.01-4.25 4.26c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l4.25-4.26 4.25 4.26c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-4.25-4.26L20.73 3 19.27 1.54 12 8.81 4.27 3z"/></svg>
+  </button>
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
